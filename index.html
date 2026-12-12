@@ -348,13 +348,14 @@ function openClass(kelas) {
 
   window.scrollTo(0,0);
 }
-function showLogin() {
+window.showLogin = function() {
   document.getElementById("homePage").classList.add("hidden");
   document.getElementById("home").classList.add("hidden");
   document.getElementById("classPage").classList.add("hidden");
   document.getElementById("loginPage").classList.remove("hidden");
 
-  window.scrollTo(0,0);
+  window.scrollTo(0, 0);
+};
 }
 function showHome() {
   document.getElementById("homePage").classList.remove("hidden");
