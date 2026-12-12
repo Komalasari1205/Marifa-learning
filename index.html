@@ -264,9 +264,16 @@ footer {
   © 2026 SMK Islam Terpadu Marifa
   <br>Belajar • Berkarya • Berakhlak Mulia
 </footer>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+// KONEKSI DATABASE MARIFA
+const SUPABASE_URL = "https://znnmtovnmktvatqwkvlv.supabase.co/rest/v1/";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_oAhDoEtD_pm1oIcqqybV9A_mQaNO5Rn";
 
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
 const subjects = {
   X: [
     "PAI",
@@ -347,6 +354,7 @@ function showHome() {
   document.getElementById("classPage").classList.add("hidden");
   window.scrollTo(0,0);
 }
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </script>
 
 </body>
