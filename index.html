@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Marifa Learning SMK IT Marifa</title>
+<title>Marifa Learning | SMK IT Marifa</title>
 <style>
 * { box-sizing: border-box; }
 body {
@@ -16,98 +16,190 @@ body {
 header {
   background: #12345a;
   color: white;
-  padding: 25px 20px;
+  padding: 17px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
-.logo { font-size: 23px; font-weight: bold; }
-header p { color: #d5e5f5; }
-.hero {
-  background: linear-gradient(135deg,#164b78,#087e91);
+.logo { font-size: 21px; font-weight: bold; }
+.logo small {
+  display: block;
+  font-size: 11px;
+  color: #cbdced;
+  margin-top: 5px;
+}
+nav { display: flex; gap: 18px; flex-wrap: wrap; }
+nav a {
   color: white;
-  margin: 20px;
-  padding: 30px 22px;
+  text-decoration: none;
+  font-size: 13px;
+}
+.hero {
+  margin: 25px 5%;
+  padding: 38px 30px;
   border-radius: 18px;
+  color: white;
+  background: linear-gradient(120deg,#164b78,#087e91);
 }
-.hero h1 { font-size: 27px; }
-.hero p { line-height: 1.6; }
-main { padding: 0 20px 30px; }
-h2 { font-size: 20px; }
-.grid {
+.hero h1 { font-size: 29px; margin-bottom: 8px; }
+.hero p { line-height: 1.7; max-width: 600px; }
+.tag {
+  display: inline-block;
+  background: #ffffff25;
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+main { padding: 0 5% 35px; }
+.section-title { margin: 28px 0 15px; }
+.classes, .grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 13px;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
 }
-.menu {
+.class-card, .menu, .info {
   background: white;
-  padding: 20px 14px;
+  padding: 20px;
   border-radius: 14px;
-  box-shadow: 0 3px 12px #18315312;
+  box-shadow: 0 3px 14px #18315310;
 }
+.class-card {
+  border-left: 4px solid #087e91;
+}
+.class-card h3 { margin: 5px 0; }
+.class-card p, .menu p, .info p {
+  color: #718096;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.grid { grid-template-columns: repeat(4,1fr); }
+.menu { transition: .2s; }
+.menu:hover { transform: translateY(-4px); }
 .menu span { font-size: 30px; }
 .menu h3 { font-size: 15px; }
-.menu p { font-size: 12px; color: #718096; }
-.info {
-  background: white;
-  padding: 18px;
-  margin-top: 20px;
-  border-radius: 14px;
-}
+.info { margin-top: 22px; }
 footer {
   text-align: center;
-  padding: 22px;
+  padding: 24px;
   background: #12345a;
   color: white;
   font-size: 12px;
+  line-height: 1.8;
+}
+@media(max-width:750px) {
+  header { align-items: flex-start; }
+  nav { gap: 12px; }
+  .classes { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: repeat(2,1fr); }
+  .hero { padding: 28px 20px; }
+  .hero h1 { font-size: 24px; }
+}
+@media(max-width:400px) {
+  .grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">🎓 MARIFA LEARNING</div>
-  <p>SMK ISLAM TERPADU MARIFA</p>
+  <div class="logo">
+    🎓 MARIFA LEARNING
+    <small>SMK ISLAM TERPADU MARIFA</small>
+  </div>
+  <nav>
+    <a href="#home">Beranda</a>
+    <a href="#kelas">Kelas</a>
+    <a href="#pembelajaran">Pembelajaran</a>
+    <a href="#informasi">Informasi</a>
+  </nav>
 </header>
 
-<section class="hero">
+<section class="hero" id="home">
+  <span class="tag">PLATFORM PEMBELAJARAN DIGITAL</span>
   <h1>Assalamu'alaikum 👋</h1>
   <h2>Selamat Datang di Marifa Learning</h2>
   <p>
-    Platform pembelajaran digital untuk belajar,
-    berkarya, dan membangun generasi Islami
-    yang unggul dan berakhlak mulia.
+    Tempat belajar, berkarya, dan mengembangkan potensi.
+    Bersama teknologi, kita membangun generasi Islami
+    yang unggul, cerdas, dan berakhlak mulia.
   </p>
 </section>
 
 <main>
-  <h2>Menu Pembelajaran</h2>
-  <div class="grid">
-    <div class="menu">
-      <span>📚</span>
-      <h3>Materi Pelajaran</h3>
-      <p>Modul dan bahan belajar</p>
+  <section id="kelas">
+    <h2 class="section-title">📚 Ruang Kelas</h2>
+    <div class="classes">
+      <div class="class-card">
+        <h3>Kelas X</h3>
+        <p>Ruang pembelajaran kelas X</p>
+      </div>
+      <div class="class-card">
+        <h3>Kelas XI</h3>
+        <p>Ruang pembelajaran kelas XI</p>
+      </div>
+      <div class="class-card">
+        <h3>Kelas XII</h3>
+        <p>Ruang pembelajaran kelas XII</p>
+      </div>
     </div>
-    <div class="menu">
-      <span>📝</span>
-      <h3>Tugas Online</h3>
-      <p>Daftar tugas siswa</p>
-    </div>
-    <div class="menu">
-      <span>💻</span>
-      <h3>Kuis & Ujian</h3>
-      <p>Latihan dan evaluasi</p>
-    </div>
-    <div class="menu">
-      <span>📊</span>
-      <h3>Hasil Belajar</h3>
-      <p>Informasi nilai siswa</p>
-    </div>
-  </div>
+  </section>
 
-  <div class="info">
+  <section id="pembelajaran">
+    <h2 class="section-title">💻 Menu Pembelajaran</h2>
+    <div class="grid">
+      <div class="menu">
+        <span>📚</span>
+        <h3>Materi Pelajaran</h3>
+        <p>Modul, PDF, PPT dan video belajar.</p>
+      </div>
+      <div class="menu">
+        <span>📝</span>
+        <h3>Tugas Online</h3>
+        <p>Informasi dan pengumpulan tugas.</p>
+      </div>
+      <div class="menu">
+        <span>💻</span>
+        <h3>Ujian Online</h3>
+        <p>Kuis, latihan dan evaluasi.</p>
+      </div>
+      <div class="menu">
+        <span>📊</span>
+        <h3>Hasil Belajar</h3>
+        <p>Informasi perkembangan nilai.</p>
+      </div>
+      <div class="menu">
+        <span>👨‍🏫</span>
+        <h3>Absensi Guru</h3>
+        <p>Informasi kehadiran guru.</p>
+      </div>
+      <div class="menu">
+        <span>👨‍🎓</span>
+        <h3>Absensi Siswa</h3>
+        <p>Informasi kehadiran siswa.</p>
+      </div>
+      <div class="menu">
+        <span>📢</span>
+        <h3>Pengumuman</h3>
+        <p>Informasi kegiatan sekolah.</p>
+      </div>
+      <div class="menu">
+        <span>🗂️</span>
+        <h3>Administrasi</h3>
+        <p>Layanan administrasi sekolah.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="info" id="informasi">
     <h3>📢 Informasi Sekolah</h3>
-    <p>Selamat belajar di Marifa Learning.
-    Mari manfaatkan teknologi untuk meningkatkan
-    kualitas pembelajaran.</p>
-  </div>
+    <p>
+      Selamat belajar di Marifa Learning.
+      Mari manfaatkan teknologi untuk meningkatkan
+      kualitas pembelajaran dan prestasi.
+    </p>
+  </section>
 </main>
 
 <footer>
