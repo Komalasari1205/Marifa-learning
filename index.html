@@ -4,282 +4,557 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Marifa Learning | SMK IT Marifa</title>
+<title>MARIFA LEARNING | SMK IT Marifa</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-* {box-sizing:border-box}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f3f6fb;
-  color:#183153;
+  font-family: Arial, sans-serif;
+  background: #f2f6fc;
+  color: #243247;
 }
+
 header {
-  background:#12345a;
-  color:white;
-  padding:18px 5%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
+  background: #123d70;
+  color: white;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
 }
-.logo {font-size:21px;font-weight:bold}
-.logo small {
-  display:block;
-  font-size:11px;
-  color:#cbdced;
-  margin-top:5px;
+
+.logo h2 {
+  font-size: 22px;
 }
-nav {display:flex;gap:16px;flex-wrap:wrap}
+
+.logo p {
+  font-size: 12px;
+  margin-top: 5px;
+  color: #d7e8ff;
+}
+
+nav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
 nav a {
-  color:white;
-  text-decoration:none;
-  font-size:13px;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
 }
+
+nav a:hover {
+  color: #9ed1ff;
+}
+
 .hero {
-  margin:25px 5%;
-  padding:35px 28px;
-  border-radius:18px;
-  color:white;
-  background:linear-gradient(120deg,#164b78,#087e91);
+  background: linear-gradient(120deg, #123d70, #2476bd);
+  color: white;
+  padding: 65px 8%;
+  text-align: center;
 }
-.hero h1 {font-size:28px}
-.hero p {line-height:1.7}
-main {padding:0 5% 40px}
-.section-title {margin:28px 0 15px}
-.classes,.grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
+
+.hero h1 {
+  font-size: 36px;
+  margin-bottom: 15px;
 }
-.class-card,.menu,.subject-card,.info {
-  background:white;
-  padding:20px;
-  border-radius:14px;
-  box-shadow:0 3px 14px #18315310;
+
+.hero p {
+  max-width: 700px;
+  margin: auto;
+  line-height: 1.7;
 }
-.class-card {
-  border-left:5px solid #087e91;
-  cursor:pointer;
-  transition:.2s;
+
+.container {
+  width: 86%;
+  max-width: 1150px;
+  margin: 35px auto;
 }
-.class-card:hover,.subject-card:hover {
-  transform:translateY(-4px);
-  box-shadow:0 5px 18px #18315325;
+
+.section-title {
+  color: #123d70;
+  margin-bottom: 20px;
+  font-size: 23px;
 }
-.class-card h3 {font-size:22px;margin:8px 0}
-.class-card p,.menu p,.subject-card p,.info p {
-  color:#718096;
-  font-size:13px;
-  line-height:1.6;
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
 }
-.class-card button,.back-btn {
-  border:0;
-  background:#087e91;
-  color:white;
-  padding:10px 16px;
-  border-radius:8px;
-  cursor:pointer;
-  font-weight:bold;
+
+.card {
+  background: white;
+  padding: 24px;
+  border-radius: 13px;
+  box-shadow: 0 4px 15px rgba(0,0,0,.06);
+  border: 1px solid #e7edf5;
 }
-.grid {grid-template-columns:repeat(4,1fr)}
-.menu span {font-size:28px}
-.menu h3 {font-size:15px}
-.info {margin-top:22px}
-.hidden {display:none!important}
-.subject-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
+
+.card h3 {
+  color: #174d85;
+  margin: 10px 0;
 }
+
+.card p {
+  color: #65758b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.card button {
+  margin-top: 15px;
+}
+
+button {
+  border: none;
+  background: #1769aa;
+  color: white;
+  padding: 11px 18px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background: #104b7c;
+}
+
+.secondary {
+  background: #e8f1fb;
+  color: #174d85;
+}
+
+.secondary:hover {
+  background: #d5e6f8;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.subject-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 15px;
+}
+
 .subject-card {
-  border-top:4px solid #087e91;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  border-left: 5px solid #2476bd;
+  box-shadow: 0 3px 10px rgba(0,0,0,.05);
 }
-.subject-card span {font-size:27px}
-.subject-card h3 {font-size:15px}
-.subject-card p {margin-bottom:0}
-.notice {
-  background:#e6f2ff;
-  padding:14px;
-  border-radius:10px;
-  color:#174b78;
-  font-size:13px;
-  line-height:1.6;
-  margin:15px 0;
+
+.subject-card h3 {
+  font-size: 16px;
+  color: #174d85;
 }
+
+.login-wrapper {
+  max-width: 430px;
+  margin: 45px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 5px 25px rgba(0,0,0,.08);
+}
+
+.login-wrapper h2 {
+  color: #123d70;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.login-wrapper p {
+  text-align: center;
+  color: #718096;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0 17px;
+  border: 1px solid #ccd6e2;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #34465e;
+}
+
+.login-wrapper button {
+  width: 100%;
+}
+
+#message {
+  margin-top: 15px;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.dashboard-welcome {
+  background: linear-gradient(120deg, #123d70, #2476bd);
+  color: white;
+  padding: 30px;
+  border-radius: 13px;
+  margin-bottom: 25px;
+}
+
+.dashboard-welcome p {
+  margin-top: 8px;
+}
+
+.info-box {
+  background: #e8f1fb;
+  padding: 18px;
+  border-radius: 10px;
+  color: #174d85;
+  line-height: 1.6;
+  margin-top: 20px;
+}
+
 footer {
-  text-align:center;
-  padding:24px;
-  background:#12345a;
-  color:white;
-  font-size:12px;
-  line-height:1.8;
+  margin-top: 55px;
+  padding: 25px;
+  background: #123d70;
+  color: white;
+  text-align: center;
+  font-size: 13px;
 }
-@media(max-width:750px) {
-  header {align-items:flex-start}
-  nav {gap:12px}
-  .classes {grid-template-columns:1fr}
-  .grid {grid-template-columns:repeat(2,1fr)}
-  .subject-grid {grid-template-columns:repeat(2,1fr)}
-  .hero {padding:25px 20px}
-  .hero h1 {font-size:24px}
-}
-@media(max-width:420px) {
-  .grid,.subject-grid {grid-template-columns:1fr}
+
+@media(max-width:600px) {
+  header {
+    padding: 17px 5%;
+  }
+
+  .hero h1 {
+    font-size: 27px;
+  }
+
+  .container {
+    width: 90%;
+  }
+
+  nav {
+    gap: 12px;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
   <div class="logo">
-    🎓 MARIFA LEARNING
-    <small>SMK ISLAM TERPADU MARIFA</small>
+    <h2>MARIFA LEARNING</h2>
+    <p>SMK ISLAM TERPADU MARIFA</p>
   </div>
-  <nav>
-    <a href="#home" onclick="showHome()">Beranda</a>
-    <a href="#kelas" onclick="showHome()">Kelas</a>
-    <a href="#pembelajaran" onclick="showHome()">Pembelajaran</a>
-    <a href="#informasi" onclick="showHome()">Informasi</a>
-<a href="#login" onclick="showLogin()">Login</a> 
-</nav>
-</header>
 
-<section class="hero" id="home">
-  <h1>Assalamu'alaikum 👋</h1>
-  <h2>Selamat Datang di Marifa Learning</h2>
-  <p>
-    Tempat belajar, berkarya, dan mengembangkan potensi.
-    Bersama teknologi, kita membangun generasi Islami
-    yang unggul, cerdas, dan berakhlak mulia.
-  </p>
-</section>
+  <nav>
+    <a onclick="showHome()">Beranda</a>
+    <a onclick="showClasses()">Kelas</a>
+    <a onclick="showLogin()">Login</a>
+  </nav>
+</header>
 
 <main>
 
-<!-- HALAMAN PILIH KELAS -->
+<!-- HALAMAN BERANDA -->
 <section id="homePage">
-  <h2 class="section-title">📚 Pilih Ruang Kelas</h2>
-  <p>Pilih tingkat kelas untuk melihat mata pelajaran.</p>
 
-  <div class="classes">
-    <div class="class-card" onclick="openClass('X')">
-      <span>📘</span>
-      <h3>KELAS X</h3>
-      <p>Ruang pembelajaran kelas X</p>
-      <button onclick="openClass('X')">Masuk Kelas →</button>
-    </div>
+  <div class="hero">
+    <h1>MARIFA LEARNING</h1>
+    <p>
+      Assalamu'alaikum Warahmatullahi Wabarakatuh.
+      Selamat datang di platform pembelajaran digital
+      SMK Islam Terpadu Marifa.
+      Belajar, berkarya, dan membangun generasi Islami
+      yang unggul serta berakhlak mulia.
+    </p>
+  </div>
 
-    <div class="class-card" onclick="openClass('XI')">
-      <span>📗</span>
-      <h3>KELAS XI</h3>
-      <p>Ruang pembelajaran kelas XI</p>
-      <button onclick="openClass('XI')">Masuk Kelas →</button>
-    </div>
+  <div class="container">
+    <h2 class="section-title">Ruang Kelas</h2>
 
-    <div class="class-card" onclick="openClass('XII')">
-      <span>📙</span>
-      <h3>KELAS XII</h3>
-      <p>Ruang pembelajaran kelas XII</p>
-      <button onclick="openClass('XII')">Masuk Kelas →</button>
+    <div class="grid">
+      <div class="card">
+        <h3>📘 KELAS X TKJ</h3>
+        <p>Ruang pembelajaran kelas X Teknik Komputer dan Jaringan.</p>
+        <button onclick="openClass('X')">Masuk Kelas</button>
+      </div>
+
+      <div class="card">
+        <h3>📗 KELAS XI TKJ</h3>
+        <p>Ruang pembelajaran kelas XI Teknik Komputer dan Jaringan.</p>
+        <button onclick="openClass('XI')">Masuk Kelas</button>
+      </div>
+
+      <div class="card">
+        <h3>📙 KELAS XII TKJ</h3>
+        <p>Ruang pembelajaran kelas XII Teknik Komputer dan Jaringan.</p>
+        <button onclick="openClass('XII')">Masuk Kelas</button>
+      </div>
     </div>
   </div>
 
-  <section id="pembelajaran">
-    <h2 class="section-title">💻 Menu Pembelajaran</h2>
+  <div class="container">
+    <h2 class="section-title">Layanan Pembelajaran</h2>
+
     <div class="grid">
-      <div class="menu">
-        <span>📚</span>
-        <h3>Materi Pelajaran</h3>
-        <p>Modul dan bahan belajar.</p>
+      <div class="card">
+        <h3>📚 Materi Pelajaran</h3>
+        <p>Akses materi pembelajaran sesuai mata pelajaran dan kelas.</p>
       </div>
-      <div class="menu">
-        <span>📝</span>
-        <h3>Tugas Online</h3>
-        <p>Informasi tugas siswa.</p>
+
+      <div class="card">
+        <h3>📝 Tugas Online</h3>
+        <p>Pengumpulan dan pengelolaan tugas peserta didik.</p>
       </div>
-      <div class="menu">
-        <span>💻</span>
-        <h3>Ujian Online</h3>
-        <p>Latihan dan evaluasi.</p>
+
+      <div class="card">
+        <h3>📋 Ujian</h3>
+        <p>Ruang pelaksanaan evaluasi dan ujian pembelajaran.</p>
       </div>
-      <div class="menu">
-        <span>📊</span>
-        <h3>Hasil Belajar</h3>
-        <p>Informasi nilai siswa.</p>
+
+      <div class="card">
+        <h3>👨‍🏫 Absensi Guru</h3>
+        <p>Presensi kehadiran guru melalui akun masing-masing.</p>
       </div>
-      <div class="menu">
-        <span>👨‍🏫</span>
-        <h3>Absensi Guru</h3>
-        <p>Kehadiran guru.</p>
+
+      <div class="card">
+        <h3>👨‍🎓 Absensi Siswa</h3>
+        <p>Pencatatan kehadiran siswa pada setiap mata pelajaran.</p>
       </div>
-      <div class="menu">
-        <span>👨‍🎓</span>
-        <h3>Absensi Siswa</h3>
-        <p>Kehadiran siswa.</p>
-      </div>
-      <div class="menu">
-        <span>📢</span>
-        <h3>Pengumuman</h3>
-        <p>Informasi sekolah.</p>
-      </div>
-      <div class="menu">
-        <span>🗂️</span>
-        <h3>Administrasi</h3>
-        <p>Layanan sekolah.</p>
+
+      <div class="card">
+        <h3>📊 Hasil Belajar</h3>
+        <p>Informasi hasil evaluasi dan perkembangan belajar siswa.</p>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section class="info" id="informasi">
-    <h3>📢 Informasi Sekolah</h3>
-    <p>
-      Selamat belajar di Marifa Learning.
-      Mari manfaatkan teknologi untuk meningkatkan
-      kualitas pembelajaran dan prestasi.
-    </p>
-  </section>
 </section>
 
-<!-- HALAMAN MATA PELAJARAN -->
+<!-- HALAMAN KELAS -->
 <section id="classPage" class="hidden">
-  <button class="back-btn" onclick="showHome()">
-    ← Kembali ke Beranda
-  </button>
+  <div class="container">
+    <button class="secondary" onclick="showClasses()">← Kembali ke Kelas</button>
 
-  <h2 class="section-title" id="classTitle">Ruang Kelas</h2>
-  <p id="classDescription"></p>
+    <h2 class="section-title" id="classTitle" style="margin-top:25px"></h2>
+    <p id="classDescription" style="margin-bottom:22px"></p>
 
-  <div class="notice">
-    📚 Silakan pilih mata pelajaran untuk masuk ke ruang belajar.
-    Daftar ini masih berupa contoh dan dapat disesuaikan
-    dengan kurikulum SMK Marifa.
+    <div class="subject-list" id="subjectList"></div>
   </div>
+</section>
 
-  <div class="subject-grid" id="subjectList"></div>
+<!-- HALAMAN LOGIN -->
+<section id="loginPage" class="hidden">
+  <div class="login-wrapper">
+    <h2>Login MARIFA</h2>
+    <p>Silakan masuk menggunakan akun yang telah terdaftar.</p>
+
+    <form id="loginForm">
+      <label for="email">Email</label>
+      <input
+        type="email"
+        id="email"
+        placeholder="Masukkan email"
+        required
+      >
+
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        placeholder="Masukkan password"
+        required
+      >
+
+      <button type="submit" id="loginButton">Masuk</button>
+    </form>
+
+    <div id="message"></div>
+
+    <button class="secondary" style="margin-top:18px"
+      onclick="showHome()">Kembali ke Beranda</button>
+  </div>
+</section>
+
+<!-- DASHBOARD ADMIN -->
+<section id="adminPage" class="hidden">
+  <div class="container">
+    <div class="dashboard-welcome">
+      <h2>Dashboard Administrator</h2>
+      <p>Selamat datang, <strong id="adminName"></strong></p>
+      <p>Pengelolaan sistem pembelajaran SMK Islam Terpadu Marifa.</p>
+    </div>
+
+    <h2 class="section-title">Menu Administrator</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h3>👨‍🏫 Data Guru</h3>
+        <p>Pengelolaan akun dan data guru.</p>
+      </div>
+
+      <div class="card">
+        <h3>👨‍🎓 Data Siswa</h3>
+        <p>Pengelolaan akun dan data siswa.</p>
+      </div>
+
+      <div class="card">
+        <h3>🏫 Data Kelas</h3>
+        <p>Pengaturan kelas dan rombongan belajar.</p>
+      </div>
+
+      <div class="card">
+        <h3>📚 Mata Pelajaran</h3>
+        <p>Pengelolaan daftar mata pelajaran.</p>
+      </div>
+
+      <div class="card">
+        <h3>📋 Rekap Absensi</h3>
+        <p>Rekap kehadiran guru dan siswa.</p>
+      </div>
+
+      <div class="card">
+        <h3>⚙️ Pengaturan</h3>
+        <p>Pengaturan sistem MARIFA LEARNING.</p>
+      </div>
+    </div>
+
+    <div class="info-box">
+      Dashboard administrator sudah terhubung dengan akun Supabase.
+      Fitur pengelolaan data akan kita aktifkan pada tahap berikutnya.
+    </div>
+
+    <button onclick="logout()" style="margin-top:25px">Keluar</button>
+  </div>
+</section>
+
+<!-- DASHBOARD GURU -->
+<section id="teacherPage" class="hidden">
+  <div class="container">
+    <div class="dashboard-welcome">
+      <h2>Dashboard Guru</h2>
+      <p>Selamat datang, <strong id="teacherName"></strong></p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>🕒 Absensi Guru</h3>
+        <p>Menu presensi masuk dan pulang guru.</p>
+      </div>
+
+      <div class="card">
+        <h3>📋 Absensi Siswa</h3>
+        <p>Menu pencatatan kehadiran siswa per mata pelajaran.</p>
+      </div>
+
+      <div class="card">
+        <h3>📚 Materi Pelajaran</h3>
+        <p>Pengelolaan materi pembelajaran.</p>
+      </div>
+
+      <div class="card">
+        <h3>📝 Tugas dan Ujian</h3>
+        <p>Pengelolaan tugas dan evaluasi siswa.</p>
+      </div>
+    </div>
+
+    <div class="info-box">
+      Fitur presensi dan pengelolaan pembelajaran akan kita hubungkan
+      ke database pada tahap berikutnya.
+    </div>
+
+    <button onclick="logout()" style="margin-top:25px">Keluar</button>
+  </div>
+</section>
+
+<!-- DASHBOARD SISWA -->
+<section id="studentPage" class="hidden">
+  <div class="container">
+    <div class="dashboard-welcome">
+      <h2>Dashboard Siswa</h2>
+      <p>Selamat datang, <strong id="studentName"></strong></p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>📚 Materi Pelajaran</h3>
+        <p>Akses materi pembelajaran.</p>
+      </div>
+
+      <div class="card">
+        <h3>📝 Tugas Online</h3>
+        <p>Lihat dan kumpulkan tugas.</p>
+      </div>
+
+      <div class="card">
+        <h3>📋 Kehadiran</h3>
+        <p>Lihat riwayat kehadiran pembelajaran.</p>
+      </div>
+
+      <div class="card">
+        <h3>📊 Hasil Belajar</h3>
+        <p>Lihat perkembangan hasil belajar.</p>
+      </div>
+    </div>
+
+    <button onclick="logout()" style="margin-top:25px">Keluar</button>
+  </div>
 </section>
 
 </main>
 
 <footer>
-  © 2026 SMK Islam Terpadu Marifa
-  <br>Belajar • Berkarya • Berakhlak Mulia
+  © 2026 MARIFA LEARNING | SMK ISLAM TERPADU MARIFA
+  <br><br>
+  Belajar • Berkarya • Berakhlak Mulia
 </footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-// KONEKSI DATABASE MARIFA
-const SUPABASE_URL = "https://znnmtovnmktvatqwkvlv.supabase.co/rest/v1/";
+// =====================================
+// KONFIGURASI SUPABASE
+// =====================================
+
+const SUPABASE_URL = "https://znnmtovnmktvatqwkvlv.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_oAhDoEtD_pm1oIcqqybV9A_mQaNO5Rn";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY
 );
+
+// =====================================
+// DATA MATA PELAJARAN
+// =====================================
+
 const subjects = {
   X: [
     "PAI",
     "Bahasa Indonesia",
-    "DTJKT",
+    "Dasar Teknik Jaringan Komputer dan Telekomunikasi (DTJKT)",
     "Bahasa Inggris",
     "PJOK",
     "IPAS",
@@ -321,99 +596,177 @@ const subjects = {
   ]
 };
 
+// =====================================
+// NAVIGASI HALAMAN
+// =====================================
+
+const pageIds = [
+  "homePage",
+  "classPage",
+  "loginPage",
+  "adminPage",
+  "teacherPage",
+  "studentPage"
+];
+
+function hideAllPages() {
+  pageIds.forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
+}
+
+function showHome() {
+  hideAllPages();
+  document.getElementById("homePage").classList.remove("hidden");
+  window.scrollTo(0, 0);
+}
+
+function showClasses() {
+  hideAllPages();
+  document.getElementById("homePage").classList.remove("hidden");
+  document.getElementById("homePage").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function showLogin() {
+  hideAllPages();
+  document.getElementById("loginPage").classList.remove("hidden");
+  document.getElementById("message").textContent = "";
+  window.scrollTo(0, 0);
+}
+
 function openClass(kelas) {
-  document.getElementById("homePage").classList.add("hidden");
-  document.getElementById("home").classList.add("hidden");
+  hideAllPages();
   document.getElementById("classPage").classList.remove("hidden");
 
   document.getElementById("classTitle").textContent =
     "📚 RUANG KELAS " + kelas;
 
- document.getElementById("classDescription").textContent =
+  document.getElementById("classDescription").textContent =
     "Program Keahlian Teknik Komputer dan Jaringan | Kelas " + kelas;
 
   const list = document.getElementById("subjectList");
   list.innerHTML = "";
 
-  subjects[kelas].forEach((subject,index) => {
+  subjects[kelas].forEach(subject => {
     const card = document.createElement("div");
     card.className = "subject-card";
-    card.innerHTML = `
-      <span>📖</span>
-      <h3>${subject}</h3>
-      <p>Ruang belajar kelas ${kelas}</p>
-    `;
+
+    const title = document.createElement("h3");
+    title.textContent = "📖 " + subject;
+
+    card.appendChild(title);
     list.appendChild(card);
   });
 
-  window.scrollTo(0,0);
-}
-window.showLogin = function() {
-  document.getElementById("homePage").classList.add("hidden");
-  document.getElementById("home").classList.add("hidden");
-  document.getElementById("classPage").classList.add("hidden");
-  document.getElementById("loginPage").classList.remove("hidden");
-
   window.scrollTo(0, 0);
-};
 }
-function showHome() {
-  document.getElementById("homePage").classList.remove("hidden");
-  document.getElementById("home").classList.remove("hidden");
-  document.getElementById("classPage").classList.add("hidden");
-  window.scrollTo(0,0);
+
+// =====================================
+// LOGIN SUPABASE
+// =====================================
+
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("message");
+  const loginButton = document.getElementById("loginButton");
+
+  loginButton.disabled = true;
+  loginButton.textContent = "Memproses...";
+  message.textContent = "Sedang memeriksa akun...";
+
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    if (error) {
+      throw error;
+    }
+
+    const user = data.user;
+
+    const { data: profile, error: profileError } = await supabaseClient
+      .from("profiles")
+      .select("full_name, role")
+      .eq("id", user.id)
+      .single();
+
+    if (profileError) {
+      await supabaseClient.auth.signOut();
+      throw new Error(
+        "Akun berhasil masuk, tetapi profil belum ditemukan atau belum dapat dibaca. Periksa data profiles dan izin aksesnya."
+      );
+    }
+
+    const role = String(profile.role || "").toLowerCase();
+    const name = profile.full_name || user.email;
+
+    hideAllPages();
+
+    if (role === "admin") {
+      document.getElementById("adminName").textContent = name;
+      document.getElementById("adminPage").classList.remove("hidden");
+
+    } else if (role === "teacher") {
+      document.getElementById("teacherName").textContent = name;
+      document.getElementById("teacherPage").classList.remove("hidden");
+
+    } else if (role === "student") {
+      document.getElementById("studentName").textContent = name;
+      document.getElementById("studentPage").classList.remove("hidden");
+
+    } else {
+      await supabaseClient.auth.signOut();
+      throw new Error("Peran akun belum sesuai. Hubungi administrator.");
+    }
+
+    window.scrollTo(0, 0);
+
+  } catch (error) {
+    message.textContent = "Login gagal: " + error.message;
+  } finally {
+    loginButton.disabled = false;
+    loginButton.textContent = "Masuk";
+  }
+});
+
+// =====================================
+// LOGOUT
+// =====================================
+
+async function logout() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert("Gagal keluar: " + error.message);
+    return;
+  }
+
+  document.getElementById("loginForm").reset();
+  showHome();
 }
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+// =====================================
+// PEMERIKSAAN SESI SAAT HALAMAN DIBUKA
+// =====================================
+
+async function checkExistingSession() {
+  const { data } = await supabaseClient.auth.getSession();
+
+  if (data.session) {
+    // Pengguna dapat login kembali melalui halaman Login.
+    // Sesi tetap dikelola oleh Supabase.
+  }
+}
+
+checkExistingSession();
 </script>
 
 </body>
-<!-- HALAMAN LOGIN MARIFA -->
-<section id="loginPage" class="hidden">
-  <div class="info" style="max-width:450px;margin:30px auto;padding:25px">
-
-    <h2 style="text-align:center;color:#12345a">
-      🔐 LOGIN MARIFA
-    </h2>
-
-    <p style="text-align:center">
-      Silakan masuk menggunakan akun masing-masing.
-    </p>
-
-    <form id="loginForm">
-
-      <label>Email</label>
-      <input
-        type="email"
-        id="loginEmail"
-        placeholder="Masukkan email"
-        required
-        style="width:100%;padding:12px;margin:8px 0 16px;border:1px solid #ccd6e0;border-radius:8px"
-      >
-
-      <label>Password</label>
-      <input
-        type="password"
-        id="loginPassword"
-        placeholder="Masukkan password"
-        required
-        style="width:100%;padding:12px;margin:8px 0 16px;border:1px solid #ccd6e0;border-radius:8px"
-      >
-
-      <button
-        type="submit"
-        style="width:100%;padding:12px;background:#087e91;color:white;border:0;border-radius:8px;font-weight:bold;cursor:pointer"
-      >
-        MASUK
-      </button>
-
-      <p id="loginMessage" style="font-size:13px"></p>
-
-    </form>
-
-    <button class="back-btn" onclick="showHome()">
-      ← Kembali ke Beranda
-    </button>
-
-  </div>
-</section>
 </html>
