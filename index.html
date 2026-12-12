@@ -6,98 +6,126 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Marifa Learning | SMK IT Marifa</title>
 <style>
-* { box-sizing: border-box; }
+* {box-sizing:border-box}
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f6fb;
-  color: #183153;
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f6fb;
+  color:#183153;
 }
 header {
-  background: #12345a;
-  color: white;
-  padding: 17px 5%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
+  background:#12345a;
+  color:white;
+  padding:18px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
 }
-.logo { font-size: 21px; font-weight: bold; }
+.logo {font-size:21px;font-weight:bold}
 .logo small {
-  display: block;
-  font-size: 11px;
-  color: #cbdced;
-  margin-top: 5px;
+  display:block;
+  font-size:11px;
+  color:#cbdced;
+  margin-top:5px;
 }
-nav { display: flex; gap: 18px; flex-wrap: wrap; }
+nav {display:flex;gap:16px;flex-wrap:wrap}
 nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 13px;
+  color:white;
+  text-decoration:none;
+  font-size:13px;
 }
 .hero {
-  margin: 25px 5%;
-  padding: 38px 30px;
-  border-radius: 18px;
-  color: white;
-  background: linear-gradient(120deg,#164b78,#087e91);
+  margin:25px 5%;
+  padding:35px 28px;
+  border-radius:18px;
+  color:white;
+  background:linear-gradient(120deg,#164b78,#087e91);
 }
-.hero h1 { font-size: 29px; margin-bottom: 8px; }
-.hero p { line-height: 1.7; max-width: 600px; }
-.tag {
-  display: inline-block;
-  background: #ffffff25;
-  padding: 8px 13px;
-  border-radius: 20px;
-  font-size: 12px;
+.hero h1 {font-size:28px}
+.hero p {line-height:1.7}
+main {padding:0 5% 40px}
+.section-title {margin:28px 0 15px}
+.classes,.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
 }
-main { padding: 0 5% 35px; }
-.section-title { margin: 28px 0 15px; }
-.classes, .grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 15px;
-}
-.class-card, .menu, .info {
-  background: white;
-  padding: 20px;
-  border-radius: 14px;
-  box-shadow: 0 3px 14px #18315310;
+.class-card,.menu,.subject-card,.info {
+  background:white;
+  padding:20px;
+  border-radius:14px;
+  box-shadow:0 3px 14px #18315310;
 }
 .class-card {
-  border-left: 4px solid #087e91;
+  border-left:5px solid #087e91;
+  cursor:pointer;
+  transition:.2s;
 }
-.class-card h3 { margin: 5px 0; }
-.class-card p, .menu p, .info p {
-  color: #718096;
-  font-size: 13px;
-  line-height: 1.6;
+.class-card:hover,.subject-card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 5px 18px #18315325;
 }
-.grid { grid-template-columns: repeat(4,1fr); }
-.menu { transition: .2s; }
-.menu:hover { transform: translateY(-4px); }
-.menu span { font-size: 30px; }
-.menu h3 { font-size: 15px; }
-.info { margin-top: 22px; }
+.class-card h3 {font-size:22px;margin:8px 0}
+.class-card p,.menu p,.subject-card p,.info p {
+  color:#718096;
+  font-size:13px;
+  line-height:1.6;
+}
+.class-card button,.back-btn {
+  border:0;
+  background:#087e91;
+  color:white;
+  padding:10px 16px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+}
+.grid {grid-template-columns:repeat(4,1fr)}
+.menu span {font-size:28px}
+.menu h3 {font-size:15px}
+.info {margin-top:22px}
+.hidden {display:none!important}
+.subject-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.subject-card {
+  border-top:4px solid #087e91;
+}
+.subject-card span {font-size:27px}
+.subject-card h3 {font-size:15px}
+.subject-card p {margin-bottom:0}
+.notice {
+  background:#e6f2ff;
+  padding:14px;
+  border-radius:10px;
+  color:#174b78;
+  font-size:13px;
+  line-height:1.6;
+  margin:15px 0;
+}
 footer {
-  text-align: center;
-  padding: 24px;
-  background: #12345a;
-  color: white;
-  font-size: 12px;
-  line-height: 1.8;
+  text-align:center;
+  padding:24px;
+  background:#12345a;
+  color:white;
+  font-size:12px;
+  line-height:1.8;
 }
 @media(max-width:750px) {
-  header { align-items: flex-start; }
-  nav { gap: 12px; }
-  .classes { grid-template-columns: 1fr; }
-  .grid { grid-template-columns: repeat(2,1fr); }
-  .hero { padding: 28px 20px; }
-  .hero h1 { font-size: 24px; }
+  header {align-items:flex-start}
+  nav {gap:12px}
+  .classes {grid-template-columns:1fr}
+  .grid {grid-template-columns:repeat(2,1fr)}
+  .subject-grid {grid-template-columns:repeat(2,1fr)}
+  .hero {padding:25px 20px}
+  .hero h1 {font-size:24px}
 }
-@media(max-width:400px) {
-  .grid { grid-template-columns: 1fr; }
+@media(max-width:420px) {
+  .grid,.subject-grid {grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -109,15 +137,14 @@ footer {
     <small>SMK ISLAM TERPADU MARIFA</small>
   </div>
   <nav>
-    <a href="#home">Beranda</a>
-    <a href="#kelas">Kelas</a>
-    <a href="#pembelajaran">Pembelajaran</a>
-    <a href="#informasi">Informasi</a>
+    <a href="#home" onclick="showHome()">Beranda</a>
+    <a href="#kelas" onclick="showHome()">Kelas</a>
+    <a href="#pembelajaran" onclick="showHome()">Pembelajaran</a>
+    <a href="#informasi" onclick="showHome()">Informasi</a>
   </nav>
 </header>
 
 <section class="hero" id="home">
-  <span class="tag">PLATFORM PEMBELAJARAN DIGITAL</span>
   <h1>Assalamu'alaikum 👋</h1>
   <h2>Selamat Datang di Marifa Learning</h2>
   <p>
@@ -128,23 +155,34 @@ footer {
 </section>
 
 <main>
-  <section id="kelas">
-    <h2 class="section-title">📚 Ruang Kelas</h2>
-    <div class="classes">
-      <div class="class-card">
-        <h3>Kelas X</h3>
-        <p>Ruang pembelajaran kelas X</p>
-      </div>
-      <div class="class-card">
-        <h3>Kelas XI</h3>
-        <p>Ruang pembelajaran kelas XI</p>
-      </div>
-      <div class="class-card">
-        <h3>Kelas XII</h3>
-        <p>Ruang pembelajaran kelas XII</p>
-      </div>
+
+<!-- HALAMAN PILIH KELAS -->
+<section id="homePage">
+  <h2 class="section-title">📚 Pilih Ruang Kelas</h2>
+  <p>Pilih tingkat kelas untuk melihat mata pelajaran.</p>
+
+  <div class="classes">
+    <div class="class-card" onclick="openClass('X')">
+      <span>📘</span>
+      <h3>KELAS X</h3>
+      <p>Ruang pembelajaran kelas X</p>
+      <button onclick="openClass('X')">Masuk Kelas →</button>
     </div>
-  </section>
+
+    <div class="class-card" onclick="openClass('XI')">
+      <span>📗</span>
+      <h3>KELAS XI</h3>
+      <p>Ruang pembelajaran kelas XI</p>
+      <button onclick="openClass('XI')">Masuk Kelas →</button>
+    </div>
+
+    <div class="class-card" onclick="openClass('XII')">
+      <span>📙</span>
+      <h3>KELAS XII</h3>
+      <p>Ruang pembelajaran kelas XII</p>
+      <button onclick="openClass('XII')">Masuk Kelas →</button>
+    </div>
+  </div>
 
   <section id="pembelajaran">
     <h2 class="section-title">💻 Menu Pembelajaran</h2>
@@ -152,42 +190,42 @@ footer {
       <div class="menu">
         <span>📚</span>
         <h3>Materi Pelajaran</h3>
-        <p>Modul, PDF, PPT dan video belajar.</p>
+        <p>Modul dan bahan belajar.</p>
       </div>
       <div class="menu">
         <span>📝</span>
         <h3>Tugas Online</h3>
-        <p>Informasi dan pengumpulan tugas.</p>
+        <p>Informasi tugas siswa.</p>
       </div>
       <div class="menu">
         <span>💻</span>
         <h3>Ujian Online</h3>
-        <p>Kuis, latihan dan evaluasi.</p>
+        <p>Latihan dan evaluasi.</p>
       </div>
       <div class="menu">
         <span>📊</span>
         <h3>Hasil Belajar</h3>
-        <p>Informasi perkembangan nilai.</p>
+        <p>Informasi nilai siswa.</p>
       </div>
       <div class="menu">
         <span>👨‍🏫</span>
         <h3>Absensi Guru</h3>
-        <p>Informasi kehadiran guru.</p>
+        <p>Kehadiran guru.</p>
       </div>
       <div class="menu">
         <span>👨‍🎓</span>
         <h3>Absensi Siswa</h3>
-        <p>Informasi kehadiran siswa.</p>
+        <p>Kehadiran siswa.</p>
       </div>
       <div class="menu">
         <span>📢</span>
         <h3>Pengumuman</h3>
-        <p>Informasi kegiatan sekolah.</p>
+        <p>Informasi sekolah.</p>
       </div>
       <div class="menu">
         <span>🗂️</span>
         <h3>Administrasi</h3>
-        <p>Layanan administrasi sekolah.</p>
+        <p>Layanan sekolah.</p>
       </div>
     </div>
   </section>
@@ -200,12 +238,109 @@ footer {
       kualitas pembelajaran dan prestasi.
     </p>
   </section>
+</section>
+
+<!-- HALAMAN MATA PELAJARAN -->
+<section id="classPage" class="hidden">
+  <button class="back-btn" onclick="showHome()">
+    ← Kembali ke Beranda
+  </button>
+
+  <h2 class="section-title" id="classTitle">Ruang Kelas</h2>
+  <p id="classDescription"></p>
+
+  <div class="notice">
+    📚 Silakan pilih mata pelajaran untuk masuk ke ruang belajar.
+    Daftar ini masih berupa contoh dan dapat disesuaikan
+    dengan kurikulum SMK Marifa.
+  </div>
+
+  <div class="subject-grid" id="subjectList"></div>
+</section>
+
 </main>
 
 <footer>
   © 2026 SMK Islam Terpadu Marifa
   <br>Belajar • Berkarya • Berakhlak Mulia
 </footer>
+
+<script>
+const subjects = {
+  X: [
+    "Pendidikan Agama Islam",
+    "Pendidikan Pancasila",
+    "Bahasa Indonesia",
+    "Matematika",
+    "Bahasa Inggris",
+    "Informatika",
+    "IPAS",
+    "PJOK",
+    "Sejarah",
+    "Seni Budaya",
+    "Dasar-Dasar Program Keahlian",
+    "Muatan Lokal"
+  ],
+  XI: [
+    "Pendidikan Agama Islam",
+    "Pendidikan Pancasila",
+    "Bahasa Indonesia",
+    "Matematika",
+    "Bahasa Inggris",
+    "PJOK",
+    "Sejarah",
+    "Mata Pelajaran Pilihan",
+    "Konsentrasi Keahlian",
+    "Muatan Lokal"
+  ],
+  XII: [
+    "Pendidikan Agama Islam",
+    "Pendidikan Pancasila",
+    "Bahasa Indonesia",
+    "Matematika",
+    "Bahasa Inggris",
+    "PJOK",
+    "Mata Pelajaran Pilihan",
+    "Konsentrasi Keahlian",
+    "Muatan Lokal"
+  ]
+};
+
+function openClass(kelas) {
+  document.getElementById("homePage").classList.add("hidden");
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("classPage").classList.remove("hidden");
+
+  document.getElementById("classTitle").textContent =
+    "📚 RUANG KELAS " + kelas;
+
+  document.getElementById("classDescription").textContent =
+    "Daftar mata pelajaran untuk siswa kelas " + kelas;
+
+  const list = document.getElementById("subjectList");
+  list.innerHTML = "";
+
+  subjects[kelas].forEach((subject,index) => {
+    const card = document.createElement("div");
+    card.className = "subject-card";
+    card.innerHTML = `
+      <span>📖</span>
+      <h3>${subject}</h3>
+      <p>Ruang belajar kelas ${kelas}</p>
+    `;
+    list.appendChild(card);
+  });
+
+  window.scrollTo(0,0);
+}
+
+function showHome() {
+  document.getElementById("homePage").classList.remove("hidden");
+  document.getElementById("home").classList.remove("hidden");
+  document.getElementById("classPage").classList.add("hidden");
+  window.scrollTo(0,0);
+}
+</script>
 
 </body>
 </html>
