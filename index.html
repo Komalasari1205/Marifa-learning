@@ -266,43 +266,50 @@ footer {
 </footer>
 
 <script>
+
 const subjects = {
   X: [
-    "Pendidikan Agama Islam",
-    "Pendidikan Pancasila",
+    "PAI",
     "Bahasa Indonesia",
-    "Matematika",
+    "DTJKT",
     "Bahasa Inggris",
-    "Informatika",
+    "PJOK",
     "IPAS",
-    "PJOK",
-    "Sejarah",
-    "Seni Budaya",
-    "Dasar-Dasar Program Keahlian",
-    "Muatan Lokal"
+    "Matematika",
+    "PP",
+    "Informatika",
+    "Sejarah Indonesia"
   ],
+
   XI: [
-    "Pendidikan Agama Islam",
-    "Pendidikan Pancasila",
+    "PAI",
     "Bahasa Indonesia",
-    "Matematika",
+    "PKPJ",
     "Bahasa Inggris",
     "PJOK",
-    "Sejarah",
-    "Mata Pelajaran Pilihan",
-    "Konsentrasi Keahlian",
-    "Muatan Lokal"
+    "KIK",
+    "Matematika",
+    "PP",
+    "PPJ",
+    "Sejarah Indonesia",
+    "TJKN",
+    "ASJ",
+    "KJ"
   ],
+
   XII: [
-    "Pendidikan Agama Islam",
-    "Pendidikan Pancasila",
+    "PAI",
     "Bahasa Indonesia",
-    "Matematika",
+    "PKPJ",
+    "TJKN",
     "Bahasa Inggris",
     "PJOK",
-    "Mata Pelajaran Pilihan",
-    "Konsentrasi Keahlian",
-    "Muatan Lokal"
+    "KIK",
+    "Matematika",
+    "PP",
+    "PPJ",
+    "ASJ",
+    "KJ"
   ]
 };
 
@@ -314,8 +321,8 @@ function openClass(kelas) {
   document.getElementById("classTitle").textContent =
     "📚 RUANG KELAS " + kelas;
 
-  document.getElementById("classDescription").textContent =
-    "Daftar mata pelajaran untuk siswa kelas " + kelas;
+ document.getElementById("classDescription").textContent =
+    "Program Keahlian Teknik Komputer dan Jaringan | Kelas " + kelas;
 
   const list = document.getElementById("subjectList");
   list.innerHTML = "";
