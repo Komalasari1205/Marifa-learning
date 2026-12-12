@@ -141,7 +141,8 @@ footer {
     <a href="#kelas" onclick="showHome()">Kelas</a>
     <a href="#pembelajaran" onclick="showHome()">Pembelajaran</a>
     <a href="#informasi" onclick="showHome()">Informasi</a>
-  </nav>
+<a href="#login" onclick="showLogin()">Login</a> 
+</nav>
 </header>
 
 <section class="hero" id="home">
@@ -358,4 +359,53 @@ function showHome() {
 </script>
 
 </body>
+<!-- HALAMAN LOGIN MARIFA -->
+<section id="loginPage" class="hidden">
+  <div class="info" style="max-width:450px;margin:30px auto;padding:25px">
+
+    <h2 style="text-align:center;color:#12345a">
+      🔐 LOGIN MARIFA
+    </h2>
+
+    <p style="text-align:center">
+      Silakan masuk menggunakan akun masing-masing.
+    </p>
+
+    <form id="loginForm">
+
+      <label>Email</label>
+      <input
+        type="email"
+        id="loginEmail"
+        placeholder="Masukkan email"
+        required
+        style="width:100%;padding:12px;margin:8px 0 16px;border:1px solid #ccd6e0;border-radius:8px"
+      >
+
+      <label>Password</label>
+      <input
+        type="password"
+        id="loginPassword"
+        placeholder="Masukkan password"
+        required
+        style="width:100%;padding:12px;margin:8px 0 16px;border:1px solid #ccd6e0;border-radius:8px"
+      >
+
+      <button
+        type="submit"
+        style="width:100%;padding:12px;background:#087e91;color:white;border:0;border-radius:8px;font-weight:bold;cursor:pointer"
+      >
+        MASUK
+      </button>
+
+      <p id="loginMessage" style="font-size:13px"></p>
+
+    </form>
+
+    <button class="back-btn" onclick="showHome()">
+      ← Kembali ke Beranda
+    </button>
+
+  </div>
+</section>
 </html>
